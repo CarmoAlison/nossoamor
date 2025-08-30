@@ -1,0 +1,646 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+            background: linear-gradient(45deg, #3a015c, #1f0033, #0f0019, #4a0172);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            background: rgba(20, 0, 36, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 40px rgba(120, 0, 255, 0.2);
+            padding: 50px 40px;
+            text-align: center;
+            margin: 40px auto;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1.5s ease forwards;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(120, 0, 255, 0.1) 0%, transparent 70%);
+            transform: rotate(0deg);
+            animation: rotateBg 30s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotateBg {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            margin-bottom: 40px;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(180, 70, 255, 0.8);
+            animation: pulse 3s infinite, glow 4s infinite alternate;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #b446ff, transparent);
+            animation: linePulse 3s infinite;
+        }
+
+        @keyframes linePulse {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.03);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes glow {
+            0% {
+                text-shadow: 0 0 10px rgba(180, 70, 255, 0.6);
+            }
+
+            100% {
+                text-shadow: 0 0 25px rgba(180, 70, 255, 1);
+            }
+        }
+
+        .photo-container {
+            width: 380px;
+            height: 380px;
+            margin: 0 auto 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid transparent;
+            box-shadow: 0 0 30px rgba(180, 70, 255, 0.5);
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+            transition: all 0.5s ease;
+            z-index: 2;
+            background: linear-gradient(45deg, #3a015c, #1f0033);
+        }
+
+        .photo-container::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: linear-gradient(45deg, #ff2df7, #6a11cb, #2575fc, #ff2df7);
+            background-size: 400% 400%;
+            border-radius: 50%;
+            z-index: -1;
+            animation: gradientBorder 4s ease infinite;
+        }
+
+        @keyframes gradientBorder {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .photo-container:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(180, 70, 255, 0.8);
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease, filter 0.8s ease;
+            border-radius: 50%;
+        }
+
+        .photo-container:hover img {
+            transform: scale(1.1);
+            filter: brightness(1.1) contrast(1.1);
+        }
+
+        .timer-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .timer {
+            background: rgba(30, 0, 50, 0.6);
+            border-radius: 20px;
+            padding: 30px 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(120, 0, 255, 0.2);
+            flex: 1;
+            min-width: 280px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 1s ease forwards;
+            animation-delay: 0.5s;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .timer:hover::before {
+            transform: translateX(0);
+        }
+
+        .timer:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 30px rgba(120, 0, 255, 0.3);
+        }
+
+        .timer:nth-child(2) {
+            animation-delay: 0.8s;
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .timer-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.4rem;
+            margin-bottom: 25px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(180, 70, 255, 0.7);
+            letter-spacing: 1px;
+        }
+
+        .timer-display {
+            font-size: 2.4rem;
+            font-weight: 600;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(180, 70, 255, 0.5);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-date {
+            display: block;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .timer-unit {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            display: block;
+            margin-top: 8px;
+            font-weight: 300;
+        }
+
+        .message {
+            margin-top: 50px;
+            padding: 35px;
+            background: rgba(30, 0, 50, 0.6);
+            border-radius: 20px;
+            line-height: 1.8;
+            font-size: 1.3rem;
+            opacity: 0;
+            animation: fadeIn 1.5s ease forwards;
+            animation-delay: 1.2s;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .message:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), 0 0 20px rgba(120, 0, 255, 0.2);
+        }
+
+        .message::before,
+        .message::after {
+            content: '"';
+            font-size: 4.5rem;
+            color: rgba(180, 70, 255, 0.3);
+            position: absolute;
+            font-family: 'Dancing Script', cursive;
+            line-height: 1;
+            transition: all 0.4s ease;
+        }
+
+        .message::before {
+            top: 15px;
+            left: 20px;
+        }
+
+        .message::after {
+            bottom: -25px;
+            right: 20px;
+        }
+
+        .message:hover::before,
+        .message:hover::after {
+            color: rgba(180, 70, 255, 0.5);
+            text-shadow: 0 0 10px rgba(180, 70, 255, 0.3);
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            opacity: 0;
+            background: linear-gradient(45deg, #ff2df7, #6a11cb);
+            transform: rotate(45deg);
+            box-shadow: 0 0 15px rgba(255, 45, 247, 0.5);
+        }
+
+        .heart:before,
+        .heart:after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff2df7, #6a11cb);
+        }
+
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart:after {
+            top: 0;
+            left: -10px;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(45deg) scale(0.5);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.8;
+            }
+
+            90% {
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .floating-icons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.5;
+            color: #b446ff;
+            animation: floatAround 25s linear infinite;
+            text-shadow: 0 0 10px rgba(180, 70, 255, 0.5);
+        }
+
+        @keyframes floatAround {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.7;
+            }
+
+            90% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translate(100px, 500px) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .music-player {
+            margin-top: 40px;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards;
+            animation-delay: 1.5s;
+            display: flex;
+            justify-content: center;
+        }
+
+        .music-btn {
+            background: rgba(60, 0, 100, 0.7);
+            border: none;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 0 20px rgba(120, 0, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .music-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .music-btn:hover::before {
+            transform: translateX(100%);
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(120, 0, 255, 0.4);
+            background: rgba(80, 0, 130, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+                margin: 20px;
+                border-radius: 20px;
+            }
+
+            h1 {
+                font-size: 3.2rem;
+                margin-bottom: 30px;
+            }
+
+            .photo-container {
+                width: 220px;
+                height: 220px;
+                margin-bottom: 40px;
+            }
+
+            .timer {
+                padding: 25px 20px;
+            }
+
+            .timer-display {
+                font-size: 2rem;
+            }
+
+            .timer-title {
+                font-size: 2rem;
+            }
+
+            .message {
+                font-size: 1.1rem;
+                padding: 25px 20px;
+                margin-top: 40px;
+            }
+
+            .message::before,
+            .message::after {
+                font-size: 3.5rem;
+            }
+
+            .message::before {
+                left: 15px;
+                top: 10px;
+            }
+
+            .message::after {
+                right: 15px;
+                bottom: -20px;
+            }
+
+            .music-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+
+            body{
+                padding: 0px;
+            }
+        }
+
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .firework {
+            position: absolute;
+            opacity: 0;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes firework {
+            0% {
+                transform: translate(-50%, 60vh);
+                width: 0.5vmin;
+                opacity: 1;
+            }
+
+            50% {
+                width: 0.5vmin;
+                opacity: 1;
+            }
+
+            100% {
+                width: 45vmin;
+                opacity: 0;
+            }
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(180, 70, 255, 0.5);
+            border-radius: 50%;
+            animation: particleFloat 20s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }

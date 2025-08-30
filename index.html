@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Amor Eterno</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="image/nos.png">
+</head>
+<body>
+    <div class="fireworks" id="fireworks"></div>
+    <div class="hearts" id="hearts"></div>
+    <div class="floating-icons" id="floating-icons"></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <h1>Nosso Amor</h1>
+        
+        <div class="photo-container">
+            <!-- Substitua pelo URL da foto de vocês -->
+            <img src="image/espelho.png">
+        </div>
+        
+        <div class="timer-container">
+            <div class="timer">
+                <div class="timer-title">Desde que nos conhecemos</div>
+                <div class="timer-display" id="conhecimento-timer">
+                    <span id="conhecimento-dias">0</span>
+                    <span class="timer-unit">dias</span>
+                    <span id="conhecimento-horas">00</span>:<span id="conhecimento-minutos">00</span>:<span id="conhecimento-segundos">00</span>
+                </div>
+                <span class="timer-date">28/06/2022</span>
+            </div>
+            
+            <div class="timer">
+                <div class="timer-title">Nosso namoro</div>
+                <div class="timer-display" id="namoro-timer">
+                    <span id="namoro-dias">0</span>
+                    <span class="timer-unit">dias</span>
+                    <span id="namoro-horas">00</span>:<span id="namoro-minutos">00</span>:<span id="namoro-segundos">00</span>
+                </div>
+                <span class="timer-date">08/08/2025</span>
+            </div>
+        </div>
+        
+        <div class="message">
+           Desda primeira vi, no cadeira da cantina, soube que era você que tinha que escolher para minha vida. Apesar de todas as dificuldades, estamos juntos, e sei que demorou, mas valeu a pena. Cada momento que estou vivendo ao seu lado tem que fazendo um homem melhor. Te amo hoje e sempre!
+        </div>
+        
+        <div class="music-player">
+            <button class="music-btn" id="music-toggle">
+                <i class="fas fa-music"></i>
+            </button>
+        </div>
+    </div>
+
+    <audio id="background-music" loop>
+        <source src="music/saturno.mp3" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
